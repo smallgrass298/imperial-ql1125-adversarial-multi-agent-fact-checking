@@ -1,0 +1,242 @@
+{
+  "schema_version": "final-gt-handoff-1.0",
+  "created_date": "2026-08-27",
+  "authoritative_numbering": "current dissertation Chapter 4/5",
+  "notes": [
+    "Oracle values are diagnostic upper bounds and are not deployable results.",
+    "Current RQ3-E3 means two-stage selective deployment; an older README used RQ3-E3 for final statistical analysis."
+  ],
+  "experiments": [
+    {
+      "id": "RQ1-E1",
+      "name": "Item-Level Adversary Audit",
+      "n_claims": 200,
+      "source_level": "raw-local",
+      "metrics": {
+        "p_wrong": 34,
+        "p_correct": 166,
+        "a_correct_when_p_wrong": 8,
+        "a_wrong_when_p_correct": 14,
+        "candidate_correction_coverage": 0.2352941176,
+        "p_only_macro_f1": 0.7106616564,
+        "a3_macro_f1": 0.6863375027,
+        "joint_error_independence_ratio": 3.82
+      },
+      "status": "diagnostic"
+    },
+    {
+      "id": "RQ1-E2",
+      "name": "Clean Atomic Edit Opportunity",
+      "n_claims": 58,
+      "source_level": "corrected-multi-chain-rescore",
+      "metrics": {
+        "p_only_evidence_f1": 0.4035,
+        "p_only_fever_joint": 0.5517,
+        "evidence_f1_oracle_evidence_f1": 0.5769,
+        "evidence_f1_oracle_fever_joint": 0.7069,
+        "fever_oracle_evidence_f1": 0.5713,
+        "fever_oracle_fever_joint": 0.7586,
+        "evidence_f1_oracle_gain_pp": 17.33,
+        "fever_oracle_gain_pp": 20.69,
+        "oracle_remove": 41,
+        "oracle_add": 15,
+        "oracle_accept": 2
+      },
+      "status": "oracle-diagnostic"
+    },
+    {
+      "id": "RQ1-E3",
+      "name": "Frozen Constrained Edit Policy",
+      "n_claims": 58,
+      "source_level": "corrected-multi-chain-rescore",
+      "metrics": {
+        "deployed_evidence_f1": 0.4056,
+        "deployed_fever_joint": 0.5862,
+        "evidence_f1_gain_pp": 0.21,
+        "fever_joint_gain_pp": 3.45,
+        "deployed_remove": 17,
+        "deployed_add": 7,
+        "deployed_accept": 34
+      },
+      "status": "diagnostic-not-ready"
+    },
+    {
+      "id": "RQ1-E4",
+      "name": "Cross-Model Candidate Diversity",
+      "n_claims": 40,
+      "n_p_contexts": 80,
+      "source_level": "summary-local",
+      "metrics": {
+        "different_label_rate": 0.35625,
+        "different_evidence_rate": 0.89375,
+        "different_proposal_rate": 0.525,
+        "llama_candidate_oracle_gain": 0.1421170919,
+        "qwen_candidate_oracle_gain": 0.0896109471,
+        "union_candidate_oracle_gain": 0.1832589248,
+        "union_gain_over_llama": 0.0411418328,
+        "unique_value_contexts": 10
+      },
+      "status": "oracle-candidate-diagnostic"
+    },
+    {
+      "id": "RQ2-E1",
+      "name": "Early Dynamic versus Fixed",
+      "n_claims": 141,
+      "source_level": "raw-local-aggregate-and-selected-records",
+      "metrics": {
+        "dynamic": {"accuracy": 0.7943262411, "macro_f1": 0.6485032281, "evidence_f1": 0.2807196570, "fever_joint": 0.2127659574},
+        "best_fixed": {"accuracy": 0.8156028369, "macro_f1": 0.6637836197, "evidence_f1": 0.2548142559, "fever_joint": 0.1843971631},
+        "oracle": {"accuracy": 0.8439716312, "macro_f1": 0.7008757526, "evidence_f1": 0.3555105685, "fever_joint": 0.2695035461},
+        "restricted_pure_best_response": "PS-CHAIN|AS-INDEPENDENT"
+      },
+      "status": "dynamic-not-superior"
+    },
+    {
+      "id": "RQ2-E2",
+      "name": "Sequential Report-Conditioned Selector",
+      "n_claims": 58,
+      "source_level": "summary-local",
+      "metrics": {
+        "deployed_switches": 1,
+        "sequential_cell_accuracy": 0.1724137931,
+        "mean_joint_oracle_gain": 0.1500693532,
+        "oracle_gain_captured": 0.0006022233,
+        "both_players_dynamic": false
+      },
+      "status": "not-ready"
+    },
+    {
+      "id": "RQ2-E3",
+      "name": "Asymmetric-Risk Stress Test",
+      "n_claims": 58,
+      "source_level": "summary-local",
+      "metrics": {
+        "validation_switches": 20,
+        "positive_switches": 14,
+        "harmful_switches": 6,
+        "positive_switch_precision": 0.70,
+        "mean_realised_joint_gain": -0.0153080724,
+        "positive_bonus": 0.5,
+        "harm_multiplier": 1.0,
+        "margin": 0.01
+      },
+      "status": "not-ready"
+    },
+    {
+      "id": "RQ2-E4",
+      "name": "Public Confidence-Bond Game",
+      "n_claims": 58,
+      "source_level": "corrected-multi-chain-rescore",
+      "metrics": {
+        "accept_count": 57,
+        "delta_vs_matched_a3_pp": {"accuracy": 1.72, "macro_f1": 5.43, "evidence_f1": 0.26, "fever_joint": -5.17}
+      },
+      "status": "not-ready"
+    },
+    {
+      "id": "RQ2-E5",
+      "name": "Gold-Free Heterogeneous Selector",
+      "n_claims": 40,
+      "n_p_contexts": 80,
+      "source_level": "summary-local",
+      "metrics": {
+        "switches": 2,
+        "beneficial_switches": 0,
+        "harmful_switches": 1,
+        "mean_gain": -0.01217,
+        "bootstrap_ci95": [-0.0365, 0.0]
+      },
+      "status": "not-ready"
+    },
+    {
+      "id": "RQ2-E6",
+      "name": "Selector Failure Attribution",
+      "source_level": "corrected-multi-chain-rescore",
+      "metrics": {
+        "scored_valid_candidates": 149,
+        "judge_benefit_auc": 0.608,
+        "judge_harm_avoidance_auc": 0.641,
+        "judge_would_accept": 42,
+        "accepted_beneficial": 14,
+        "accepted_harmful": 22,
+        "accepted_unchanged": 6,
+        "accepted_benefit_precision": 0.3333333333,
+        "opportunity_contexts": 32,
+        "opportunities_detected": 0,
+        "opportunity_detection_recall": 0.0
+      },
+      "status": "diagnostic"
+    },
+    {
+      "id": "RQ2-E7",
+      "name": "Two-Stage Opportunity Selector",
+      "source_level": "corrected-multi-chain-rescore",
+      "metrics": {
+        "train_oof_contexts": 460,
+        "train_opportunities": 34,
+        "train_prevalence": 0.0739130435,
+        "train_auc": 0.562,
+        "validation_contexts": 116,
+        "validation_opportunities": 10,
+        "validation_prevalence": 0.0862068966,
+        "validation_auc": 0.534,
+        "frozen_active_decisions": 12,
+        "frozen_mean_gain": 0.0136,
+        "frozen_gain_ci95": [-0.0007, 0.0414],
+        "direct_oracle_mean_gain": 0.1469
+      },
+      "status": "not-ready"
+    },
+    {
+      "id": "RQ3-E1",
+      "name": "Controlled Evidence Correction",
+      "n_claims": 200,
+      "source_level": "summary-local",
+      "metrics": {
+        "same_p": {"accuracy": 0.81, "macro_f1": 0.6866, "evidence_f1": 0.4339, "fever_joint": 0.68},
+        "controlled": {"accuracy": 0.81, "macro_f1": 0.6866, "evidence_f1_approx": 0.4423, "fever_joint": 0.68},
+        "evidence_f1_delta_pp": 0.843,
+        "evidence_f1_ci95_pp": [0.233, 1.459],
+        "p_value": 0.0052,
+        "remove": {"selected": 85, "beneficial": 82, "harmful": 3},
+        "add": {"selected": 37, "beneficial": 9, "harmful": 27, "unchanged": 1}
+      },
+      "status": "reused-test-diagnostic-local-gain"
+    },
+    {
+      "id": "RQ3-E2",
+      "name": "Full Contextual Dynamic PAJ",
+      "n_claims": 58,
+      "source_level": "corrected-multi-chain-rescore",
+      "metrics": {
+        "same_p": {"accuracy": 0.8103, "macro_f1": 0.6689, "evidence_f1": 0.4610, "fever_joint": 0.5172},
+        "dynamic": {"accuracy": 0.7931, "macro_f1": 0.6565, "evidence_f1": 0.4604, "fever_joint": 0.5000},
+        "best_fixed": {"accuracy": 0.7931, "macro_f1": 0.6565, "evidence_f1": 0.4713, "fever_joint": 0.4655},
+        "matched_a3": {"accuracy": 0.7759, "macro_f1": 0.6132, "evidence_f1": 0.4664, "fever_joint": 0.5000},
+        "dynamic_minus_same_p_pp": {"accuracy": -1.72, "macro_f1": -1.23, "evidence_f1": -0.06, "fever_joint": -1.72},
+        "dynamic_minus_same_p_ci95_pp": {"accuracy": [-5.17, 0.0], "macro_f1": [-4.13, 0.0], "evidence_f1": [-0.18, 0.0], "fever_joint": [-5.17, 0.0]},
+        "dynamic_minus_matched_a3_pp": {"accuracy": 1.72, "macro_f1": 4.34, "evidence_f1": -0.59, "fever_joint": 0.0},
+        "dynamic_minus_matched_a3_ci95_pp": {"accuracy": [-5.17, 10.34], "macro_f1": [-6.83, 15.64], "evidence_f1": [-3.54, 2.37], "fever_joint": [-8.62, 8.62]},
+        "seed_runs": 20,
+        "contextually_dynamic_seeds": 20,
+        "all_accept_seeds": 0,
+        "validation_ready_seeds": 0
+      },
+      "status": "genuine-dynamic-no-reliable-gain"
+    },
+    {
+      "id": "RQ3-E3",
+      "name": "Two-Stage Selective Deployment",
+      "n_claims": 58,
+      "source_level": "corrected-multi-chain-rescore",
+      "metrics": {
+        "same_p": {"accuracy": 0.7931, "macro_f1": 0.6565, "evidence_f1": 0.4272, "fever_joint": 0.4828, "active": 0},
+        "one_stage": {"accuracy": 0.8017, "macro_f1": 0.6815, "evidence_f1": 0.4190, "fever_joint": 0.5000, "mean_gain": 0.0174, "active": 31},
+        "two_stage": {"accuracy": 0.8017, "macro_f1": 0.6815, "evidence_f1": 0.4245, "fever_joint": 0.4914, "mean_gain": 0.0136, "active": 12},
+        "post_j_oracle": {"accuracy": 0.8190, "macro_f1": 0.7060, "evidence_f1": 0.4252, "fever_joint": 0.5345, "mean_gain": 0.0613, "active": 10},
+        "direct_oracle": {"accuracy": 0.8621, "macro_f1": 0.7524, "evidence_f1": 0.4410, "fever_joint": 0.5862, "mean_gain": 0.1469, "active": 31}
+      },
+      "status": "architectural-recommendation-not-deployable-gain"
+    }
+  ]
+}

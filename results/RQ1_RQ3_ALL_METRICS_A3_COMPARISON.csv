@@ -1,0 +1,27 @@
+experiment_id,method,evaluation_unit,n,accuracy_pct,macro_f1_pct,evidence_precision_pct,evidence_recall_pct,evidence_f1_pct,fever_joint_pct,comparison_type,comparison_summary
+BASELINE,Historical A3 test,claims,200,82.50,68.63,39.54,75.88,48.45,54.50,A3 reference,Authoritative historical 200-test result
+RQ1-E1,A3 item-level audit,claims,200,82.50,68.63,39.54,75.88,48.45,54.50,A3 itself,P wrong 34; A rescues 8 and damages 14
+RQ1-E2,Same P,claims,58,81.03,69.07,30.80,81.98,40.35,55.17,Same-P control,Not matched A3
+RQ1-E2,Evidence-F1 Oracle,claims,58,81.03,69.07,48.53,93.52,57.69,70.69,Oracle,Non-deployable upper bound
+RQ1-E2,FEVER Oracle,claims,58,81.03,69.07,46.32,95.02,57.13,75.86,Oracle,Non-deployable upper bound
+RQ1-E3,Frozen gold-free edit policy,claims,58,81.03,69.07,30.78,83.05,40.56,58.62,Same-P,+0.21 Evidence-F1 pp and +3.45 FEVER pp
+RQ1-E4,Cross-model candidate diversity,claims,40,,,,,,,Diagnostic,80 P-contexts; no end-to-end comparable metric
+RQ2-E1,Early learned Dynamic,claims,141,79.43,64.85,,,,,Internal Dynamic-vs-Fixed,Chain-corrected evidence metrics unavailable
+RQ2-E1,Early best Fixed,claims,141,81.56,66.38,,,,,Internal Dynamic-vs-Fixed,Chain-corrected evidence metrics unavailable
+RQ2-E1,Early action Oracle,claims,141,84.40,70.09,,,,,Oracle,Non-deployable label upper bound
+RQ2-E2,Sequential report-conditioned policy,claims,58,84.48,71.62,30.88,82.94,40.66,56.90,Frozen rescore,No exact matched A3
+RQ2-E3,Asymmetric-risk policy,claims,58,82.76,70.34,30.34,83.37,40.26,55.17,Frozen rescore,No exact matched A3
+RQ2-E4,Public confidence-bond game,claims,58,79.31,66.75,39.99,73.12,46.56,44.83,Formal matched A3,+1.72 Acc; +5.43 Macro; +0.26 Evidence-F1; -5.17 FEVER pp
+RQ2-E5,Gold-free heterogeneous selector,P-contexts,80,76.25,68.03,35.45,71.04,42.28,42.50,Same-P,-1.25 Acc; -1.65 Macro; +0.08 Evidence-F1; 0 FEVER pp
+RQ2-E5,Union candidate Oracle,P-contexts,80,88.75,82.02,35.66,76.95,44.43,55.00,Oracle,+0.2089 mean task value over Same P
+RQ2-E6,Selector failure attribution,candidates,149,,,,,,,Diagnostic,Judge benefit AUC 0.608; opportunity recall 0/32
+RQ2-E7,Two-stage selector,P-contexts,116,80.17,68.15,34.47,74.84,42.45,49.14,Same-P,+0.86 Acc; +2.49 Macro; -0.27 Evidence-F1; +0.86 FEVER pp
+RQ3-E1,Same-P test control,claims,200,81.00,68.66,32.44,86.52,43.39,68.00,Exact Same-P,Control for RQ3-E1
+RQ3-E1,Controlled evidence correction,claims,200,81.00,68.66,32.68,87.21,44.23,68.00,Exact Same-P,+0.84 Evidence-F1 pp; CI +0.23 to +1.46; p=0.0052
+RQ3-E2,Same-P control,claims,58,81.03,66.89,38.54,76.72,46.10,51.72,Exact Same-P,Control for RQ3-E2
+RQ3-E2,Full contextual Dynamic PAJ,claims,58,79.31,65.65,38.47,77.29,46.04,50.00,Formal matched A3,+1.72 Acc; +4.34 Macro; -0.59 Evidence-F1; 0 FEVER pp; all CIs cross zero
+RQ3-E2,Best Fixed,claims,58,79.31,65.65,41.10,71.66,47.13,46.55,Internal Fixed,Dynamic has lower Evidence-F1 and joint utility
+RQ3-E2,Matched A3,claims,58,77.59,61.32,37.60,76.20,46.64,50.00,Exact matched A3,Shared-P matched baseline
+RQ3-E3,Two-stage selective deployment,P-contexts,116,80.17,68.15,34.47,74.84,42.45,49.14,Same-P,Same experiment as RQ2-E7
+RQ3-E3,Post-J Oracle,P-contexts,116,81.90,70.60,33.75,76.04,42.52,53.45,Oracle,+0.0613 mean gain
+RQ3-E3,Direct candidate Oracle,P-contexts,116,86.21,75.24,34.62,78.99,44.10,58.62,Oracle,+0.1469 mean gain

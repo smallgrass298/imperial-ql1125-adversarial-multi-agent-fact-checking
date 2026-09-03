@@ -1,0 +1,436 @@
+{
+  "schema_version": "multi-chain-offline-rescore-1",
+  "policy_or_generation_changed": false,
+  "gold_chain_rule": "score against the best distinct reference chain; never union chains",
+  "clean_split_sizes": {
+    "train": 230,
+    "valid": 58,
+    "test": 200
+  },
+  "retained_gold_evidence_sets": {
+    "train": 565,
+    "valid": 140,
+    "test": 784
+  },
+  "rescored_local_sources": [
+    {
+      "source": "archived_outputs/A_Series_Adversarial_Role_Ablations/records_A3_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.845,
+        "macro_f1": 0.7070206342676023,
+        "evidence_precision": 0.40063156614390627,
+        "evidence_recall": 0.7527238455988455,
+        "evidence_f1": 0.4857847802372991,
+        "fever_joint": 0.545
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/A_Series_Adversarial_Role_Ablations/records_A2-3_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.735,
+        "macro_f1": 0.4976359338061466,
+        "evidence_precision": 0.4067692489025609,
+        "evidence_recall": 0.7206805555555555,
+        "evidence_f1": 0.48469156024069704,
+        "fever_joint": 0.43
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/A_Series_Adversarial_Role_Ablations/records_A2-1_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.82,
+        "macro_f1": 0.6160857827524494,
+        "evidence_precision": 0.38685621442435114,
+        "evidence_recall": 0.753622113997114,
+        "evidence_f1": 0.47163752253390157,
+        "fever_joint": 0.515
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/A_Series_Adversarial_Role_Ablations/records_S0_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.83,
+        "macro_f1": 0.7106616563513115,
+        "evidence_precision": 0.4469869336662226,
+        "evidence_recall": 0.7376816378066379,
+        "evidence_f1": 0.5161318146158599,
+        "fever_joint": 0.505
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/A_Series_Adversarial_Role_Ablations/records_A4_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.83,
+        "macro_f1": 0.6635065161442473,
+        "evidence_precision": 0.4232206850883321,
+        "evidence_recall": 0.7387768759018759,
+        "evidence_f1": 0.5010127375245321,
+        "fever_joint": 0.49
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/A_Series_Adversarial_Role_Ablations/records_A4-b_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.815,
+        "macro_f1": 0.6162326718071883,
+        "evidence_precision": 0.40920867142659634,
+        "evidence_recall": 0.7482952741702742,
+        "evidence_f1": 0.4926125255826444,
+        "fever_joint": 0.505
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/A_Series_Adversarial_Role_Ablations/records_A3-b_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.8,
+        "macro_f1": 0.6048650396977964,
+        "evidence_precision": 0.387569872727717,
+        "evidence_recall": 0.7559554473304473,
+        "evidence_f1": 0.4742589057986504,
+        "fever_joint": 0.515
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/A_Series_Adversarial_Role_Ablations/records_SC-3_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.76,
+        "macro_f1": 0.6431448556909811,
+        "evidence_precision": 0.374924194819815,
+        "evidence_recall": 0.7885409451659452,
+        "evidence_f1": 0.47602604945279653,
+        "fever_joint": 0.535
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/A_Series_Adversarial_Role_Ablations/records_A3R_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.815,
+        "macro_f1": 0.5965550322693179,
+        "evidence_precision": 0.4079021505431672,
+        "evidence_recall": 0.7475333694083695,
+        "evidence_f1": 0.48950935490098063,
+        "fever_joint": 0.5
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/A_Series_Adversarial_Role_Ablations/records_A2-2_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.83,
+        "macro_f1": 0.7106616563513115,
+        "evidence_precision": 0.4518086424526053,
+        "evidence_recall": 0.7388125901875903,
+        "evidence_f1": 0.5205650027870512,
+        "fever_joint": 0.505
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/A_Series_Adversarial_Role_Ablations/records_A3-c_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.805,
+        "macro_f1": 0.5653501958562543,
+        "evidence_precision": 0.39561902545214567,
+        "evidence_recall": 0.761454365079365,
+        "evidence_f1": 0.48565786370859565,
+        "fever_joint": 0.505
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/C_Series_Competitive_Topologies/records_C2-3_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.84,
+        "macro_f1": 0.7075343560242889,
+        "evidence_precision": 0.42260540118804185,
+        "evidence_recall": 0.7457768759018759,
+        "evidence_f1": 0.5033645443200901,
+        "fever_joint": 0.54
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/C_Series_Competitive_Topologies/records_S0_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.83,
+        "macro_f1": 0.7106616563513115,
+        "evidence_precision": 0.4469869336662226,
+        "evidence_recall": 0.7376816378066379,
+        "evidence_f1": 0.5161318146158599,
+        "fever_joint": 0.505
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/C_Series_Competitive_Topologies/records_C4-3_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.84,
+        "macro_f1": 0.7202180535513869,
+        "evidence_precision": 0.4027305026542558,
+        "evidence_recall": 0.7580496031746031,
+        "evidence_f1": 0.48900287954499994,
+        "fever_joint": 0.54
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/C_Series_Competitive_Topologies/records_C3-3_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.79,
+        "macro_f1": 0.5472813238770685,
+        "evidence_precision": 0.37383214924181574,
+        "evidence_recall": 0.7463780663780664,
+        "evidence_f1": 0.4640041110783122,
+        "fever_joint": 0.5
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/C_Series_Competitive_Topologies/records_C2-1_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.82,
+        "macro_f1": 0.6160857827524494,
+        "evidence_precision": 0.38685621442435114,
+        "evidence_recall": 0.753622113997114,
+        "evidence_f1": 0.47163752253390157,
+        "fever_joint": 0.515
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/C_Series_Competitive_Topologies/records_C4-1_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.83,
+        "macro_f1": 0.6635065161442473,
+        "evidence_precision": 0.4232206850883321,
+        "evidence_recall": 0.7387768759018759,
+        "evidence_f1": 0.5010127375245321,
+        "fever_joint": 0.49
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/C_Series_Competitive_Topologies/records_C3-1_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.845,
+        "macro_f1": 0.7070206342676023,
+        "evidence_precision": 0.40063156614390627,
+        "evidence_recall": 0.7527238455988455,
+        "evidence_f1": 0.4857847802372991,
+        "fever_joint": 0.545
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/C_Series_Competitive_Topologies/records_C4-2_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.83,
+        "macro_f1": 0.6844205220214447,
+        "evidence_precision": 0.41048495929265905,
+        "evidence_recall": 0.7491286075036075,
+        "evidence_f1": 0.4921912226723453,
+        "fever_joint": 0.54
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/C_Series_Competitive_Topologies/records_C3-2_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.825,
+        "macro_f1": 0.6740311438941576,
+        "evidence_precision": 0.38721541107117063,
+        "evidence_recall": 0.769717352092352,
+        "evidence_f1": 0.4756499580607519,
+        "fever_joint": 0.555
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/C_Series_Competitive_Topologies/records_C2-2_seed0.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.825,
+        "macro_f1": 0.6952905473755199,
+        "evidence_precision": 0.4318923399283222,
+        "evidence_recall": 0.7458948412698413,
+        "evidence_f1": 0.5101867094161279,
+        "fever_joint": 0.51
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    },
+    {
+      "source": "archived_outputs/RQ1-E1_Item_Level_Adversary_Audit/A3_200_item_records.json",
+      "n": 200,
+      "metrics": {
+        "accuracy": 0.825,
+        "macro_f1": 0.6863375027430326,
+        "evidence_precision": 0.395441407487795,
+        "evidence_recall": 0.7588369408369409,
+        "evidence_f1": 0.4844705688255897,
+        "fever_joint": 0.545
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 784,
+        "claims_with_changed_evidence_f1": 0,
+        "claims_with_changed_fever_joint": 0
+      }
+    }
+  ],
+  "rescored_chapter45_available_sources": [
+    {
+      "source": "archived_outputs/RQ2-E1_Dynamic_Versus_Fixed/validation_selected_records.json",
+      "scope": "canonical clean validation claims; one frozen output per claim",
+      "n": 58,
+      "archived_first_chain_metrics_on_same_58": {
+        "evidence_precision": 0.4296816704491899,
+        "evidence_recall": 0.5558292282430214,
+        "evidence_f1": 0.4329532536429088,
+        "fever_joint": 0.25862068965517243
+      },
+      "repaired_multi_chain_metrics": {
+        "accuracy": 0.8448275862068966,
+        "macro_f1": 0.7432865237743287,
+        "evidence_precision": 0.4900391290825106,
+        "evidence_recall": 0.672208538587849,
+        "evidence_f1": 0.508091663238722,
+        "fever_joint": 0.3620689655172414
+      },
+      "delta_repaired_minus_archived": {
+        "evidence_precision": 0.060357458633320704,
+        "evidence_recall": 0.11637931034482762,
+        "evidence_f1": 0.0751384095958132,
+        "fever_joint": 0.10344827586206895
+      },
+      "target_audit": {
+        "retained_gold_evidence_sets": 140,
+        "claims_with_changed_evidence_f1": 16,
+        "claims_with_changed_fever_joint": 6
+      }
+    }
+  ],
+  "not_rescored_during_initial_local_audit": [
+    "RQ1-E2/RQ1-E3 validation aggregates",
+    "RQ3-E1 validation and 200-test outputs",
+    "RQ3-E2 train/validation game matrices"
+  ],
+  "subsequent_recalculation": {
+    "status": "completed after recovery of claim-level inputs",
+    "authoritative_summary": "MULTICHAIN_RECALCULATION_FINAL.md",
+    "authoritative_tables": [
+      "RQ1_RQ3_ALL_METRICS_A3_COMPARISON.csv",
+      "results_machine_readable.json"
+    ]
+  }
+}

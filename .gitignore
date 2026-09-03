@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Models and caches
+.cache/
+models/
+*.safetensors
+*.bin
+
+# Generated experiment state
+**/logs/
+**/rollouts/
+**/artifacts/
+**/shared_p/
+**/matched_a3/
+**/heterogeneity/
+generated_outputs/
+*.o[0-9]*
+*.e[0-9]*
+
+# Local data
+data/*.tsv
+data/*.csv
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
