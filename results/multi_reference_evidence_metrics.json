@@ -1,6 +1,5 @@
 {
-  "schema_version": "multi-chain-offline-rescore-1",
-  "policy_or_generation_changed": false,
+  "schema_version": "multi-reference-evidence-evaluation-1",
   "gold_chain_rule": "score against the best distinct reference chain; never union chains",
   "clean_split_sizes": {
     "train": 230,
@@ -12,7 +11,7 @@
     "valid": 140,
     "test": 784
   },
-  "rescored_local_sources": [
+  "evaluated_test_sources": [
     {
       "source": "archived_outputs/A_Series_Adversarial_Role_Ablations/records_A3_seed0.json",
       "n": 200,
@@ -388,18 +387,18 @@
       }
     }
   ],
-  "rescored_chapter45_available_sources": [
+  "validation_evaluation_example": [
     {
       "source": "archived_outputs/RQ2-E1_Dynamic_Versus_Fixed/validation_selected_records.json",
       "scope": "canonical clean validation claims; one frozen output per claim",
       "n": 58,
-      "archived_first_chain_metrics_on_same_58": {
+      "single_reference_snapshot_metrics": {
         "evidence_precision": 0.4296816704491899,
         "evidence_recall": 0.5558292282430214,
         "evidence_f1": 0.4329532536429088,
         "fever_joint": 0.25862068965517243
       },
-      "repaired_multi_chain_metrics": {
+      "multi_reference_metrics": {
         "accuracy": 0.8448275862068966,
         "macro_f1": 0.7432865237743287,
         "evidence_precision": 0.4900391290825106,
@@ -407,7 +406,7 @@
         "evidence_f1": 0.508091663238722,
         "fever_joint": 0.3620689655172414
       },
-      "delta_repaired_minus_archived": {
+      "multi_reference_minus_single_reference": {
         "evidence_precision": 0.060357458633320704,
         "evidence_recall": 0.11637931034482762,
         "evidence_f1": 0.0751384095958132,
@@ -420,14 +419,8 @@
       }
     }
   ],
-  "not_rescored_during_initial_local_audit": [
-    "RQ1-E2/RQ1-E3 validation aggregates",
-    "RQ3-E1 validation and 200-test outputs",
-    "RQ3-E2 train/validation game matrices"
-  ],
-  "subsequent_recalculation": {
-    "status": "completed after recovery of claim-level inputs",
-    "authoritative_summary": "MULTICHAIN_RECALCULATION_FINAL.md",
+  "authoritative_outputs": {
+    "summary": "MULTI_REFERENCE_EVIDENCE_EVALUATION.md",
     "authoritative_tables": [
       "RQ1_RQ3_ALL_METRICS_A3_COMPARISON.csv",
       "results_machine_readable.json"

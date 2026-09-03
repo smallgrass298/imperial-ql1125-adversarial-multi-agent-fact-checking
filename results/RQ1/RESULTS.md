@@ -68,4 +68,4 @@ This diagnostic uses 40 claims and 80 P-contexts; P and J are fixed to Llama, wh
 
 ## RQ1 conclusion
 
-A is neither redundant nor reliably beneficial. It sometimes repairs P and heterogeneous/shortlist designs increase useful candidate coverage, but good interventions are sparse and coexist with substantial downside. This motivates RQ2: why public, gold-free selection signals fail to convert the available opportunity into safe dynamic gain.
+A is neither redundant nor reliably beneficial. It sometimes corrects P and heterogeneous/shortlist designs increase useful candidate coverage, but good interventions are sparse and coexist with substantial downside. This motivates RQ2: why public, gold-free selection signals fail to convert the available opportunity into safe dynamic gain.

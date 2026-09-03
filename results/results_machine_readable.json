@@ -4,7 +4,7 @@
   "authoritative_numbering": "current dissertation Chapter 4/5",
   "notes": [
     "Oracle values are diagnostic upper bounds and are not deployable results.",
-    "Current RQ3-E3 means two-stage selective deployment; an older README used RQ3-E3 for final statistical analysis."
+    "RQ3-E3 denotes the two-stage selective-deployment experiment."
   ],
   "experiments": [
     {
@@ -28,7 +28,7 @@
       "id": "RQ1-E2",
       "name": "Clean Atomic Edit Opportunity",
       "n_claims": 58,
-      "source_level": "corrected-multi-chain-rescore",
+      "source_level": "multi-reference-evidence-evaluation",
       "metrics": {
         "p_only_evidence_f1": 0.4035,
         "p_only_fever_joint": 0.5517,
@@ -48,7 +48,7 @@
       "id": "RQ1-E3",
       "name": "Frozen Constrained Edit Policy",
       "n_claims": 58,
-      "source_level": "corrected-multi-chain-rescore",
+      "source_level": "multi-reference-evidence-evaluation",
       "metrics": {
         "deployed_evidence_f1": 0.4056,
         "deployed_fever_joint": 0.5862,
@@ -126,7 +126,7 @@
       "id": "RQ2-E4",
       "name": "Public Confidence-Bond Game",
       "n_claims": 58,
-      "source_level": "corrected-multi-chain-rescore",
+      "source_level": "multi-reference-evidence-evaluation",
       "metrics": {
         "accept_count": 57,
         "delta_vs_matched_a3_pp": {"accuracy": 1.72, "macro_f1": 5.43, "evidence_f1": 0.26, "fever_joint": -5.17}
@@ -151,7 +151,7 @@
     {
       "id": "RQ2-E6",
       "name": "Selector Failure Attribution",
-      "source_level": "corrected-multi-chain-rescore",
+      "source_level": "multi-reference-evidence-evaluation",
       "metrics": {
         "scored_valid_candidates": 149,
         "judge_benefit_auc": 0.608,
@@ -170,7 +170,7 @@
     {
       "id": "RQ2-E7",
       "name": "Two-Stage Opportunity Selector",
-      "source_level": "corrected-multi-chain-rescore",
+      "source_level": "multi-reference-evidence-evaluation",
       "metrics": {
         "train_oof_contexts": 460,
         "train_opportunities": 34,
@@ -207,7 +207,7 @@
       "id": "RQ3-E2",
       "name": "Full Contextual Dynamic PAJ",
       "n_claims": 58,
-      "source_level": "corrected-multi-chain-rescore",
+      "source_level": "multi-reference-evidence-evaluation",
       "metrics": {
         "same_p": {"accuracy": 0.8103, "macro_f1": 0.6689, "evidence_f1": 0.4610, "fever_joint": 0.5172},
         "dynamic": {"accuracy": 0.7931, "macro_f1": 0.6565, "evidence_f1": 0.4604, "fever_joint": 0.5000},
@@ -228,7 +228,7 @@
       "id": "RQ3-E3",
       "name": "Two-Stage Selective Deployment",
       "n_claims": 58,
-      "source_level": "corrected-multi-chain-rescore",
+      "source_level": "multi-reference-evidence-evaluation",
       "metrics": {
         "same_p": {"accuracy": 0.7931, "macro_f1": 0.6565, "evidence_f1": 0.4272, "fever_joint": 0.4828, "active": 0},
         "one_stage": {"accuracy": 0.8017, "macro_f1": 0.6815, "evidence_f1": 0.4190, "fever_joint": 0.5000, "mean_gain": 0.0174, "active": 31},

@@ -9,14 +9,13 @@ model outputs.
 - `RQ1/RESULTS.md`, `RQ2/RESULTS.md`, `RQ3/RESULTS.md`: interpretation by
   research question.
 - `A3_REFERENCE.md`: the authoritative A3 reference values.
-- `MULTICHAIN_RECALCULATION_FINAL.md`: final evaluation using alternative gold
-  evidence chains.
-- `recomputed_multi_chain_metrics.json`: the initial local rescore audit. Its
-  final metadata points to the tables produced after the remaining claim-level
-  inputs were recovered.
+- `MULTI_REFERENCE_EVIDENCE_EVALUATION.md`: evaluation protocol and results for
+  claims with alternative gold evidence chains.
+- `multi_reference_evidence_metrics.json`: detailed machine-readable metrics
+  under the same evaluation protocol.
 
 The master table, comparison table and `results_machine_readable.json` use the
-final multiple-evidence-chain results reported in the dissertation.
+multiple-reference evidence evaluation reported in the dissertation.
 
 Claim-level rollouts, model responses, scheduler logs and intermediate
 artifacts are generated data and are not part of the source-code release.

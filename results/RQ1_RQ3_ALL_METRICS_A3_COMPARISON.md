@@ -32,7 +32,7 @@ evidence scores because they belong to different frozen experiment caches.
 ## Full task-metric table
 
 `--` means that the experiment reports a diagnostic rather than an end-to-end
-task prediction, or that a chain-corrected metric cannot be reconstructed.
+task prediction, or that a multi-reference evidence metric is unavailable.
 
 | ID | Evaluated method | n / unit | Acc. | Macro F1 | Ev. P | Ev. R | Ev. F1 | FEVER | Valid comparison with A3 |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -42,7 +42,7 @@ task prediction, or that a chain-corrected metric cannot be reconstructed.
 | RQ1-E2 | FEVER Oracle | 58 claims | 81.03% | 69.07% | 46.32% | 95.02% | 57.13% | 75.86% | Oracle only; not deployable |
 | RQ1-E3 | Frozen gold-free edit policy | 58 claims | 81.03% | 69.07% | 30.78% | 83.05% | 40.56% | 58.62% | vs Same P: +0.21 Ev.-F1 pp, +3.45 FEVER pp |
 | RQ1-E4 | Cross-model candidate diversity | 40 claims / 80 contexts | -- | -- | -- | -- | -- | -- | Candidate diagnostic only |
-| RQ2-E1 | Early learned Dynamic | 141 claims | 79.43% | 64.85% | -- | -- | -- | -- | Label-only after chain repair; Dynamic is below Fixed |
+| RQ2-E1 | Early learned Dynamic | 141 claims | 79.43% | 64.85% | -- | -- | -- | -- | Label-only comparison; Dynamic is below Fixed |
 | RQ2-E1 | Early best Fixed | 141 claims | 81.56% | 66.38% | -- | -- | -- | -- | Internal Fixed reference, not matched A3 |
 | RQ2-E1 | Early action Oracle | 141 claims | 84.40% | 70.09% | -- | -- | -- | -- | Oracle only; not deployable |
 | RQ2-E2 | Sequential report-conditioned policy | 58 claims | 84.48% | 71.62% | 30.88% | 82.94% | 40.66% | 56.90% | Frozen rescore; no exact matched-A3 control |
@@ -91,6 +91,6 @@ task prediction, or that a chain-corrected metric cannot be reconstructed.
 2. **RQ3-E1 provides the clearest positive local result:** Evidence F1 increases
    by 0.84 points over the exact Same-P control, with a positive bootstrap
    interval, while label and FEVER outcomes remain unchanged.
-3. **Multiple-chain correction raises evidence scores and Oracle opportunity,**
-   but does not reverse the main conclusion. Useful corrections exist; the
+3. **Multi-reference evaluation retains all annotated evidence alternatives.**
+   Useful corrections exist, but the
    system cannot yet identify and arbitrate them reliably without gold.

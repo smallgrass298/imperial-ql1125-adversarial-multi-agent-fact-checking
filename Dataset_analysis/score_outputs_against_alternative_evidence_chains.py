@@ -1,9 +1,7 @@
-"""Re-score every locally available paper output against repaired gold chains.
+"""Evaluate locally available paper outputs against all gold evidence chains.
 
-The script is deliberately offline: it does not call an LLM, alter a saved
-prediction, or select a new policy.  It replaces only the evaluation target for
-each claim and writes one audit JSON.  Distinct evidence chains remain distinct
-alternatives; their sentence indices are never unioned.
+The script applies the multi-reference evidence protocol to saved predictions
+and writes a machine-readable evaluation summary.
 """
 
 from __future__ import annotations
@@ -23,7 +21,7 @@ from multiagent.common import evidence_prf_best_set, fever_style_correct
 
 ROOT = Path(__file__).resolve().parent.parent
 GENERATED = ROOT / "generated_outputs"
-OUTPUT = ROOT / "results" / "recomputed_multi_chain_metrics.json"
+OUTPUT = ROOT / "results" / "multi_reference_evidence_metrics.json"
 
 
 PAPER_RECORDS = [
@@ -51,7 +49,7 @@ def score_rows(path: Path, targets_by_statement: dict[str, dict]) -> dict:
         key = normalise_claim_text(row["statement"])
         target = targets_by_statement.get(key)
         if target is None:
-            raise ValueError(f"No repaired test target for {row['statement']!r}")
+            raise ValueError(f"No evaluation target for {row['statement']!r}")
         gold_sets = [set(chain) for chain in target["gold_evidence_sets"]]
         evidence = row.get("pred_evidence", row.get("predicted_evidence", []))
         label = int(row.get("pred_label", row.get("predicted_label", -1)))
@@ -67,8 +65,8 @@ def score_rows(path: Path, targets_by_statement: dict[str, dict]) -> dict:
                 "evidence_recall": recall,
                 "evidence_f1": f1,
                 "fever_joint": bool(fever),
-                "old_evidence_f1": float(row.get("ev_f1", f1)),
-                "old_fever_joint": bool(row.get("fever_ok", fever)),
+                "single_reference_evidence_f1": float(row.get("ev_f1", f1)),
+                "single_reference_fever_joint": bool(row.get("fever_ok", fever)),
                 "gold_evidence_set_count": len(gold_sets),
             }
         )
@@ -101,7 +99,7 @@ def score_rows(path: Path, targets_by_statement: dict[str, dict]) -> dict:
 
 
 def score_v5_clean_validation(path: Path, clean_valid: list[dict]) -> dict:
-    """Re-score the locally retained V5 output on the canonical clean 58 claims."""
+    """Evaluate the locally retained V5 output on the canonical clean 58 claims."""
 
     raw_rows = json.loads(path.read_text(encoding="utf-8"))
     first_output_by_claim = {}
@@ -148,8 +146,8 @@ def score_v5_clean_validation(path: Path, clean_valid: list[dict]) -> dict:
             first_output_by_claim[normalise_claim_text(row["statement"])]["outcome"]["final"]["evidence_recall"]
             for row in clean_valid
         ),
-        "evidence_f1": mean(row["old_evidence_f1"] for row in scored),
-        "fever_joint": mean(row["old_fever_joint"] for row in scored),
+        "evidence_f1": mean(row["single_reference_evidence_f1"] for row in scored),
+        "fever_joint": mean(row["single_reference_fever_joint"] for row in scored),
     }
     new_metrics = {
         "accuracy": mean(g == p for g, p in zip(gold, predicted)),
@@ -163,9 +161,9 @@ def score_v5_clean_validation(path: Path, clean_valid: list[dict]) -> dict:
         "source": str(path.relative_to(ROOT)),
         "scope": "canonical clean validation claims; one frozen output per claim",
         "n": len(scored),
-        "archived_first_chain_metrics_on_same_58": old_metrics,
-        "repaired_multi_chain_metrics": new_metrics,
-        "delta_repaired_minus_archived": {
+        "single_reference_snapshot_metrics": old_metrics,
+        "multi_reference_metrics": new_metrics,
+        "multi_reference_minus_single_reference": {
             key: new_metrics[key] - old_metrics[key]
             for key in old_metrics
         },
@@ -174,11 +172,11 @@ def score_v5_clean_validation(path: Path, clean_valid: list[dict]) -> dict:
                 row["gold_evidence_set_count"] for row in scored
             ),
             "claims_with_changed_evidence_f1": sum(
-                abs(row["evidence_f1"] - row["old_evidence_f1"]) > 1e-12
+                abs(row["evidence_f1"] - row["single_reference_evidence_f1"]) > 1e-12
                 for row in scored
             ),
             "claims_with_changed_fever_joint": sum(
-                row["fever_joint"] != row["old_fever_joint"] for row in scored
+                row["fever_joint"] != row["single_reference_fever_joint"] for row in scored
             ),
         },
     }
@@ -204,25 +202,19 @@ def main() -> None:
             score_v5_clean_validation(V5_VALIDATION_RECORDS, clean["valid"])
         )
     report = {
-        "schema_version": "multi-chain-offline-rescore-1",
-        "policy_or_generation_changed": False,
+        "schema_version": "multi-reference-evidence-evaluation-1",
         "gold_chain_rule": "score against the best distinct reference chain; never union chains",
         "clean_split_sizes": {name: len(rows) for name, rows in clean.items()},
         "retained_gold_evidence_sets": {
             name: split_audit["splits"][name]["retained_gold_evidence_sets"]
             for name in ("train", "valid", "test")
         },
-        "rescored_local_sources": sources,
-        "rescored_chapter45_available_sources": chapter45_sources,
-        "not_rescored_without_claim_level_cache": [
-            "RQ1-E2/RQ1-E3 historical V8.3/V8.5 validation aggregates",
-            "RQ3-E1 V8.8 validation and 200-test outputs",
-            "RQ3-E2 V15 train/validation game matrices",
-        ],
+        "evaluated_test_sources": sources,
+        "validation_evaluation_example": chapter45_sources,
     }
     OUTPUT.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(f"Saved {OUTPUT}")
-    print(f"Rescored {len(sources)} local record files")
+    print(f"Evaluated {len(sources)} local record files")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 """Offline one-factor sensitivity analysis for the final contextual PAJ game.
 
-The analysis reuses the corrected multi-chain train and validation matrices.
+The analysis uses train and validation matrices prepared with the
+multi-reference evidence protocol.
 For every setting, action-value models and decision margins are fitted with
 grouped train OOF predictions.  The resulting policy is then frozen and
 evaluated on validation.  Validation is never used to choose a setting.
@@ -59,8 +60,8 @@ from game_theory_experiments_v15_final_dynamic_paj.payoff import (  # noqa: E402
 )
 
 
-DEFAULT_TRAIN = ROOT / "multichain_recalculation/work/v15/train_game.jsonl"
-DEFAULT_VALID = ROOT / "multichain_recalculation/work/v15/valid_game.jsonl"
+DEFAULT_TRAIN = ROOT / "multi_reference_evaluation/work/v15/train_game.jsonl"
+DEFAULT_VALID = ROOT / "multi_reference_evaluation/work/v15/valid_game.jsonl"
 DEFAULT_JSON = ROOT / "final GT result/V15_OFFLINE_SENSITIVITY.json"
 DEFAULT_CSV = ROOT / "final GT result/V15_OFFLINE_SENSITIVITY.csv"
 
@@ -479,7 +480,7 @@ def main() -> None:
                 "min_override_precision": float(MIN_ACTIVE_OVERRIDE_PRECISION),
             },
             "fixed_reference_pair": list(fixed_pair),
-            "reported_joint_utility": "always recomputed with the original reference weights",
+            "reported_joint_utility": "always calculated with the original reference weights",
             "llm_calls": 0,
             "test_claims_used": 0,
         },
@@ -518,4 +519,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

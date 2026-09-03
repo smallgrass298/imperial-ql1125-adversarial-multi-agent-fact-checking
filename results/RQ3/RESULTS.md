@@ -51,7 +51,7 @@ Robustness:
 
 ### Offline one-factor sensitivity
 
-The corrected multi-chain matrices were reused without new LLM calls.  Every
+The multi-reference evaluation matrices were reused without new LLM calls. Every
 setting repeats grouped five-fold train OOF selection before frozen validation.
 
 | Factor | Values | Active-rate range | Beneficial/harmful overrides | Accuracy range | Evidence F1 range | Ready |

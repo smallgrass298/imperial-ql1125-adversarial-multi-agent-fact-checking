@@ -6,8 +6,8 @@ RQ1-E2,Evidence-F1 Oracle,claims,58,81.03,69.07,48.53,93.52,57.69,70.69,Oracle,N
 RQ1-E2,FEVER Oracle,claims,58,81.03,69.07,46.32,95.02,57.13,75.86,Oracle,Non-deployable upper bound
 RQ1-E3,Frozen gold-free edit policy,claims,58,81.03,69.07,30.78,83.05,40.56,58.62,Same-P,+0.21 Evidence-F1 pp and +3.45 FEVER pp
 RQ1-E4,Cross-model candidate diversity,claims,40,,,,,,,Diagnostic,80 P-contexts; no end-to-end comparable metric
-RQ2-E1,Early learned Dynamic,claims,141,79.43,64.85,,,,,Internal Dynamic-vs-Fixed,Chain-corrected evidence metrics unavailable
-RQ2-E1,Early best Fixed,claims,141,81.56,66.38,,,,,Internal Dynamic-vs-Fixed,Chain-corrected evidence metrics unavailable
+RQ2-E1,Early learned Dynamic,claims,141,79.43,64.85,,,,,Internal Dynamic-vs-Fixed,Multi-reference evidence metrics unavailable
+RQ2-E1,Early best Fixed,claims,141,81.56,66.38,,,,,Internal Dynamic-vs-Fixed,Multi-reference evidence metrics unavailable
 RQ2-E1,Early action Oracle,claims,141,84.40,70.09,,,,,Oracle,Non-deployable label upper bound
 RQ2-E2,Sequential report-conditioned policy,claims,58,84.48,71.62,30.88,82.94,40.66,56.90,Frozen rescore,No exact matched A3
 RQ2-E3,Asymmetric-risk policy,claims,58,82.76,70.34,30.34,83.37,40.26,55.17,Frozen rescore,No exact matched A3
