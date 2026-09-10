@@ -26,6 +26,8 @@ generated_outputs/
 # Local data
 data/*.tsv
 data/*.csv
+GT_experiments/RQ3/E4_FEVER_Held_Out_Evaluation/data/*
+!GT_experiments/RQ3/E4_FEVER_Held_Out_Evaluation/data/README.md
 
 # OS/editor
 .DS_Store

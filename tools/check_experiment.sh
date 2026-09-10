@@ -4,7 +4,7 @@ set -euo pipefail
 REPO_ROOT=$(cd "$(dirname "$0")/.." && pwd)
 
 if [[ $# -ne 1 ]]; then
-  echo "Usage: bash tools/check_experiment.sh RQ1-E2|RQ1-E3|RQ1-E4|RQ2-E1|RQ2-E2|RQ2-E3|RQ2-E4|RQ2-E5|RQ2-E6|RQ2-E7|RQ3-E1|RQ3-E2|RQ3-E3" >&2
+  echo "Usage: bash tools/check_experiment.sh RQ1-E2|RQ1-E3|RQ1-E4|RQ2-E1|RQ2-E2|RQ2-E3|RQ2-E4|RQ2-E5|RQ2-E6|RQ2-E7|RQ3-E1|RQ3-E2|RQ3-E3|RQ3-E4" >&2
   exit 2
 fi
 
@@ -52,6 +52,7 @@ case "$EXPERIMENT_ID" in
     run_tests game_theory_paper_finalization
     ;;
   RQ3-E3) run_tests game_theory_experiments_v15_3_two_stage_selector ;;
+  RQ3-E4) run_tests FEVER_in_domain_framework ;;
   *)
     echo "Unknown or non-test experiment ID: $EXPERIMENT_ID" >&2
     exit 2

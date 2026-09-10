@@ -44,3 +44,4 @@
 | RQ3-E1 | `GT_experiments/RQ3/E1_Controlled_Evidence_Correction` | Restricts intervention to evidence ADD, REMOVE or ACCEPT and evaluates the paired effect. |
 | RQ3-E2 | `GT_experiments/RQ3/E2_Final_Contextual_Dynamic_PAJ` | Implements the complete two-P-action, three-A-action sequential game and its final statistical audit. |
 | RQ3-E3 | `GT_experiments/RQ3/E3_Two_Stage_Selective_Deployment` | Separates opportunity detection from candidate selection. |
+| RQ3-E4 | `GT_experiments/RQ3/E4_FEVER_Held_Out_Evaluation` | Fits the selector on FEVER training data and evaluates the frozen policy on a held-out FEVER test sample. |

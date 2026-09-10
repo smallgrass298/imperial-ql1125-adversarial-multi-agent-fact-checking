@@ -14,6 +14,7 @@ Some RQ experiments contain more than one component:
 - RQ3-E1 contains the mechanism and its paired 200-claim evaluation.
 - RQ3-E2 contains the final dynamic PAJ mechanism and its statistical audit.
 - RQ3-E3 reuses the two-stage selector as the final selective-deployment study.
+- RQ3-E4 contains the FEVER data preparation, contextual selector and held-out evaluation.
 
 ## Shared components
 

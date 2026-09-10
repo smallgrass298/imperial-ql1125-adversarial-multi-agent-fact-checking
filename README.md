@@ -51,8 +51,9 @@ contextual-modelling and payoff-selection code. See
 The experiments were run with Python 3.11, PyTorch, Transformers, NumPy,
 SciPy, pandas, scikit-learn, joblib, tqdm and Matplotlib. GPU collection used
 Llama-3.1-8B-Instruct. The cross-model diagnostic additionally used
-Qwen2.5-7B-Instruct. Model weights must be obtained separately under their
-respective licences.
+Qwen2.5-7B-Instruct. The held-out FEVER evaluation is archived as RQ3-E4.
+Model weights and the FEVER and PolitiHop datasets must be obtained separately
+under their respective licences.
 
 ```bash
 python -m pip install -r requirements.txt
